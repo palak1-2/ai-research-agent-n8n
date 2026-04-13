@@ -1,0 +1,348 @@
+{
+  "name": "Deep Research & Digest Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "id": "fc19002f-fdd6-41bd-9f41-4cb22707db1e",
+      "name": "Daily Morning Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        240,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://news.google.com/rss/search?q=Phexibit+OR+\"AI+Research+Agents\"&hl=en-US&gl=US&ceid=US:en",
+        "options": {}
+      },
+      "id": "4b1d60f1-301a-43cf-8c3f-2e76f7ef21de",
+      "name": "Fetch News Feed",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.2,
+      "position": [
+        464,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.link }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "text",
+              "outputPropertyName": "htmlContent"
+            }
+          }
+        }
+      },
+      "id": "01275179-8939-491b-b69d-6f8215b29d4f",
+      "name": "Fetch Article Content",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        688,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "extractHtmlContent",
+        "dataPropertyName": "htmlContent",
+        "extractionValues": {
+          "values": [
+            {
+              "key": "articleText",
+              "cssSelector": "article, .article-content, .post-content, main"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "1b12c2dd-6bdf-4926-98e7-6bce92c29cd7",
+      "name": "Extract Article Text",
+      "type": "n8n-nodes-base.html",
+      "typeVersion": 1.2,
+      "position": [
+        912,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "articles",
+        "options": {}
+      },
+      "id": "25d923ee-94e8-4ded-bfba-3a94facffcb5",
+      "name": "Combine All Articles",
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        1136,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Analyze the following articles about Phexibit and AI Research Agents:\n\n{{ $json.articles.map(a => \"Title: \" + a.title + \"\\nURL: \" + a.link + \"\\nContent: \" + a.articleText + \"\\n\\n\").join(\"\") }}\n\nProvide:\n1. A concise summary of the key developments\n2. Tech stack and tools mentioned\n3. Potential competitors in the AI agent space\n4. Potential collaboration opportunities\n5. Key insights for strategic planning",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "You are an expert research analyst specializing in AI technology trends, competitive intelligence, and market analysis. Your role is to extract actionable insights from news articles about AI research agents and related technologies. Focus on identifying technology stacks, competitive landscape, and partnership opportunities."
+        }
+      },
+      "id": "647b630b-1fc9-4c57-b60d-5f60f89c2fc8",
+      "name": "Research Analysis Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        1416,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-5-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "id": "f3e82662-2a05-44f1-b1c0-42a7703d462d",
+      "name": "OpenAI GPT-5 Mini",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        1360,
+        624
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": "j9UjN3Au62DtQSMb",
+          "name": "n8n free OpenAI API credits"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "<__PLACEHOLDER_VALUE__Article URL to scrape__>",
+        "options": {},
+        "optimizeResponse": true,
+        "responseType": "html",
+        "cssSelector": "article, main, .content",
+        "onlyContent": true,
+        "truncateResponse": true,
+        "maxLength": 5000
+      },
+      "id": "ce2b2e06-91cc-4705-9b4d-8542e6d7c26b",
+      "name": "Web Scraper",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.4,
+      "position": [
+        1488,
+        624
+      ]
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\"summary\":\"Brief summary of all articles\",\"techStack\":[\"LangChain\",\"OpenAI\",\"Vector DB\"],\"competitors\":[\"Company A\",\"Company B\"],\"collaborators\":[\"Partner X\",\"Partner Y\"],\"keyInsights\":[\"Insight 1\",\"Insight 2\"]}"
+      },
+      "id": "1e47f714-8166-41bc-b3f8-888f86240c21",
+      "name": "Structured Analysis Output",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        1616,
+        624
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1",
+              "name": "reportText",
+              "type": "string",
+              "value": "=🔍 *Morning Intelligence Report - {{ $now.toFormat(\"MMMM d, yyyy\") }}*\n\n*Summary:*\n{{ $json.output.summary }}\n\n*Tech Stack Mentioned:*\n{{ $json.output.techStack.map(t => \"• \" + t).join(\"\\n\") }}\n\n*Potential Competitors:*\n{{ $json.output.competitors.map(c => \"• \" + c).join(\"\\n\") }}\n\n*Collaboration Opportunities:*\n{{ $json.output.collaborators.map(c => \"• \" + c).join(\"\\n\") }}\n\n*Key Insights:*\n{{ $json.output.keyInsights.map(i => \"• \" + i).join(\"\\n\") }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "c2279949-dba7-4363-870d-9a2d0614cce1",
+      "name": "Format Intelligence Report",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1824,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "C0ASCQP4QM9",
+          "mode": "id"
+        },
+        "text": "={{ $json.reportText }}",
+        "otherOptions": {}
+      },
+      "id": "96ce27ff-0219-4f38-ba26-64dd2ce6d8c3",
+      "name": "Send to Slack",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.4,
+      "position": [
+        2048,
+        400
+      ],
+      "webhookId": "5b4db93b-bf34-49aa-bf84-51f3a04ba1ac",
+      "credentials": {
+        "slackApi": {
+          "id": "T5t2ma8hDOm7uAGq",
+          "name": "Slack account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Daily Morning Trigger": {
+      "main": [
+        [
+          {
+            "node": "Fetch News Feed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch News Feed": {
+      "main": [
+        [
+          {
+            "node": "Fetch Article Content",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Article Content": {
+      "main": [
+        [
+          {
+            "node": "Extract Article Text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Article Text": {
+      "main": [
+        [
+          {
+            "node": "Combine All Articles",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Combine All Articles": {
+      "main": [
+        [
+          {
+            "node": "Research Analysis Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Research Analysis Agent": {
+      "main": [
+        [
+          {
+            "node": "Format Intelligence Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI GPT-5 Mini": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Research Analysis Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Web Scraper": {
+      "ai_tool": [
+        [
+          {
+            "node": "Research Analysis Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Analysis Output": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Research Analysis Agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Intelligence Report": {
+      "main": [
+        [
+          {
+            "node": "Send to Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "25bf0762-1941-4914-97f2-3b906a342eab",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "cec8fcd0e4ac4fbed3d8bc054fe2ada82f63b36e9fd8eef2a5225671d54cdf0f"
+  },
+  "id": "hbbjoX9s7ktCx6NC",
+  "tags": []
+}
