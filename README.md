@@ -1,51 +1,123 @@
-Deep Research & Digest Agent
-This n8n workflow is a specialized autonomous research system designed to scan for news, analyze content, and deliver structured competitive intelligence reports. It specifically monitors developments around Phexibit and AI Research Agents.
+# 🔍 Deep Research & Digest Agent
 
-🚀 Features
-Daily Intelligence: Automates news discovery with a 8:00 AM morning trigger.
+The **Deep Research & Digest Agent** is a specialized autonomous research workflow built using n8n. It is designed to continuously scan news sources, analyze content, and generate structured competitive intelligence reports.  
 
-Deep Content Extraction: Scrapes full article text from Google News RSS feeds using advanced HTML selectors.
+It specifically tracks developments around **AI Research Agents**, providing daily insights in a structured and actionable format.
 
-AI-Powered Analysis: Leverages a Research Analysis Agent to extract tech stacks, competitor data, and strategic insights.
+---
 
-Structured Reporting: Utilizes an output parser to ensure data is organized into clean, actionable JSON schemas.
+## 🚀 Features
 
-Slack Integration: Automatically formats and delivers a "Morning Intelligence Report" to a designated Slack channel.
+- 🕗 **Daily Intelligence Automation**
+  - Runs automatically at 8:00 AM daily via scheduled trigger
 
-🛠️ Technical Stack
-Automation: n8n Workflow Engine.
+- 🌐 **Deep Content Extraction**
+  - Scrapes full article content from Google News RSS feeds
+  - Uses advanced HTML selectors for accurate extraction
 
-AI Model: OpenAI GPT-5 Mini (via LangChain).
+- 🤖 **AI-Powered Analysis**
+  - Uses a Research Analysis Agent powered by OpenAI
+  - Extracts:
+    - Tech stacks
+    - Competitor insights
+    - Strategic intelligence
 
-Tools: LangChain Agent, Web Scraper, and Structured Output Parser.
+- 📊 **Structured Reporting**
+  - Converts raw analysis into clean JSON format
+  - Ensures consistent and structured outputs
 
-API Integration: Slack API and RSS Feed Reader.
+- 💬 **Slack Integration**
+  - Sends automated “Morning Intelligence Report” to Slack channel
+  - Fully formatted and ready for team consumption
 
-📁 Project Structure
-Daily Morning Trigger: Schedule node set to run every 24 hours at 08:00.
+---
 
-Research Analysis Agent: The core logic node that prompts the AI to analyze aggregated articles.
+## 🛠️ Technical Stack
 
-Structured Analysis Output: Defines the schema for summary, techStack, competitors, and key insights.
+- ⚙️ Automation: n8n Workflow Engine  
+- 🤖 AI Model: OpenAI GPT (via LangChain integration)
+- 💬 Communication: Slack API for automated report delivery. 
+- 🔗 Tools: LangChain Agent, Web Scraper, Structured Output Parser  
+- 📡 APIs: Slack API, RSS Feed Reader  
 
-Format Intelligence Report: A Set node that builds the final Markdown string for Slack.
+---
 
-⚙️ Installation & Setup
-Prerequisites: Ensure you have an active n8n instance and an OpenAI API key.
+## 📁 Project Structure
 
-Import Workflow: * Copy the JSON content from Deep Research & Digest Agent.json.
+- ⏰ **Daily Morning Trigger**
+  - Scheduled node running every 24 hours at 08:00 AM
 
-In n8n, click Workflows > Import from File or paste directly onto the canvas.
+- 🧠 **Research Analysis Agent**
+  - Core AI logic for processing aggregated articles
 
-Configure Credentials: * Add your OpenAI API credentials to the GPT-5 Mini node.
+- 📦 **Structured Analysis Output**
+  - Defines schema:
+    - Summary
+    - Tech Stack
+    - Competitors
+    - Key Insights
 
-Add your Slack API credentials to the Slack node.
+- 📝 **Format Intelligence Report**
+  - Formats final output into Markdown for Slack delivery
 
-Set Channel: Update the Channel ID in the Slack node to point to your desired reporting channel.
+---
 
-🎮 How to Use
-Manual Run: Click "Execute Workflow" to pull current news for Phexibit and AI Agents immediately.
+## ⚙️ Installation & Setup
 
-Automated Digest: Once set to "Active," the workflow will autonomously send a report to Slack every morning.
+### 📌 Prerequisites
+- Active n8n instance
+- OpenAI API key
+- Slack workspace with API access
 
-Customization: Modify the "Fetch News Feed" URL to change the keywords or search topics for your research.
+---
+
+### 📥 Import Workflow
+1. Copy the JSON file: `Deep Research & Digest Agent.json`
+2. In n8n:
+   - Go to **Workflows → Import**
+   - Paste or upload the JSON file
+
+---
+
+### 🔐 Configure Credentials
+- Connect OpenAI API key to the AI node
+- Connect Slack API credentials to Slack node
+
+---
+
+### 📢 Set Channel
+- In the Slack node, set your target channel ID for reports
+
+---
+
+## 🎮 How to Use
+
+### ▶️ Manual Execution
+Run the workflow manually using:
+> Execute Workflow
+
+This will immediately fetch and analyze the latest news.
+
+---
+
+### ⏳ Automated Mode
+Once activated:
+- Workflow runs daily at **8:00 AM**
+- Sends intelligence report automatically to Slack
+
+---
+
+### ⚙️ Customization
+- Modify the **Fetch News Feed node**
+- Change keywords (e.g., competitors, AI agents, research topics)
+
+---
+
+## 📈 Output Example
+
+- Daily summarized intelligence report
+- Competitor tracking insights
+- Tech stack breakdown
+- Strategic recommendations
+
+---
