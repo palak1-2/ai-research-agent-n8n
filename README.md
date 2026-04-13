@@ -1,75 +1,51 @@
-Deep Research & Digest Agent (n8n Workflow)
+Deep Research & Digest Agent
 This n8n workflow is a specialized autonomous research system designed to scan for news, analyze content, and deliver structured competitive intelligence reports. It specifically monitors developments around Phexibit and AI Research Agents.
 
-🚀 Overview
-The agent operates on a daily schedule, performing the following end-to-end process:
+🚀 Features
+Daily Intelligence: Automates news discovery with a 8:00 AM morning trigger.
 
-Trigger: Activates every morning at 8:00 AM.
+Deep Content Extraction: Scrapes full article text from Google News RSS feeds using advanced HTML selectors.
 
-Discovery: Scans Google News RSS for specific keywords including "Phexibit" and "AI Research Agents".
+AI-Powered Analysis: Leverages a Research Analysis Agent to extract tech stacks, competitor data, and strategic insights.
 
-Extraction: Fetches full article HTML and extracts the core text content.
+Structured Reporting: Utilizes an output parser to ensure data is organized into clean, actionable JSON schemas.
 
-Analysis: Uses an AI Agent powered by GPT-5 Mini to perform deep analysis across strategic dimensions.
+Slack Integration: Automatically formats and delivers a "Morning Intelligence Report" to a designated Slack channel.
 
-Formatting: Transforms raw AI analysis into a professional "Morning Intelligence Report".
+🛠️ Technical Stack
+Automation: n8n Workflow Engine.
 
-Delivery: Posts the finalized report directly to a designated Slack channel.
+AI Model: OpenAI GPT-5 Mini (via LangChain).
 
-🛠 Tech Stack
-Automation Platform: n8n.
+Tools: LangChain Agent, Web Scraper, and Structured Output Parser.
 
-AI Model: OpenAI GPT-5 Mini via LangChain integration.
+API Integration: Slack API and RSS Feed Reader.
 
-Data Sources: Google News RSS.
+📁 Project Structure
+Daily Morning Trigger: Schedule node set to run every 24 hours at 08:00.
 
-Tools: LangChain Agent, Web Scraper Tool, and Structured Output Parser.
+Research Analysis Agent: The core logic node that prompts the AI to analyze aggregated articles.
 
-Communication: Slack API.
+Structured Analysis Output: Defines the schema for summary, techStack, competitors, and key insights.
 
-📋 Key Features
-1. Advanced Research Analysis
-The workflow acts as a Research Analyst to extract specific actionable data:
+Format Intelligence Report: A Set node that builds the final Markdown string for Slack.
 
-Concise summaries of key developments.
+⚙️ Installation & Setup
+Prerequisites: Ensure you have an active n8n instance and an OpenAI API key.
 
-Tech stacks and tools mentioned in the articles.
+Import Workflow: * Copy the JSON content from Deep Research & Digest Agent.json.
 
-Potential competitors in the AI agent space.
+In n8n, click Workflows > Import from File or paste directly onto the canvas.
 
-Collaboration opportunities and strategic insights.
+Configure Credentials: * Add your OpenAI API credentials to the GPT-5 Mini node.
 
-2. Structured Intelligence
-Utilizes a Structured Output Parser to ensure the AI output follows a strict JSON schema for consistency:
+Add your Slack API credentials to the Slack node.
 
-summary: Brief overview of all articles.
+Set Channel: Update the Channel ID in the Slack node to point to your desired reporting channel.
 
-techStack: Array of identified technologies (e.g., LangChain, OpenAI).
+🎮 How to Use
+Manual Run: Click "Execute Workflow" to pull current news for Phexibit and AI Agents immediately.
 
-competitors: List of identified market rivals.
+Automated Digest: Once set to "Active," the workflow will autonomously send a report to Slack every morning.
 
-keyInsights: Bulleted strategic takeaways.
-
-3. Automated Web Scraping
-Beyond the RSS feed, the workflow includes a dedicated Web Scraper tool that the Research Agent can use to dive deeper into specific URLs for more granular data extraction.
-
-⚙️ Configuration & Setup
-Prerequisites
-An n8n instance (v1.0+).
-
-OpenAI API Key configured in n8n credentials.
-
-Slack Bot Token with chat:write permissions.
-
-Installation
-Copy the JSON content of the workflow.
-
-In your n8n instance, click Workflows > Import from File or paste the JSON into the canvas.
-
-Update Credentials:
-
-Link your OpenAI API credentials to the OpenAI GPT-5 Mini node.
-
-Link your Slack API credentials to the Send to Slack node.
-
-Channel ID: In the Send to Slack node, ensure the Channel parameter is set to your desired destination channel ID.
+Customization: Modify the "Fetch News Feed" URL to change the keywords or search topics for your research.
